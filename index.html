@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Klinik Utama Annisa Husada Kartasura - Layanan kesehatan keluarga terpercaya di Kartasura. Melayani BPJS, rawat jalan, IGD 24 jam, dan konsultasi dokter spesialis.">
+    <meta name="keywords" content="klinik kartasura, klinik annisa husada, dokter kartasura, BPJS kartasura, IGD 24 jam">
+    <title>Annisa Husada Care - Klinik Utama Kartasura</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        :root {
+            --primary-color: #2c7a7b;
+            --secondary-color: #38b2ac;
+            --accent-color: #4fd1c5;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--secondary-color);
+        }
+        
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 100px 0 80px;
+            margin-top: 56px;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .bg-light-custom {
+            background-color: var(--bg-light);
+        }
+        
+        /* Service Cards */
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            height: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(44, 122, 123, 0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h4 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Doctor Card */
+        .doctor-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .doctor-card:hover {
+            box-shadow: 0 10px 30px rgba(44, 122, 123, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .doctor-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: var(--white);
+        }
+        
+        .doctor-card h5 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .doctor-specialty {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        /* Schedule Table */
+        .schedule-table {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .schedule-table table {
+            margin-bottom: 0;
+        }
+        
+        .schedule-table thead {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+        }
+        
+        .schedule-table th {
+            font-weight: 600;
+            padding: 1rem;
+            border: none;
+        }
+        
+        .schedule-table td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        
+        .schedule-table tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .schedule-table tbody tr:hover {
+            background-color: var(--bg-light);
+        }
+        
+        /* Info Card */
+        .info-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .info-card h5 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-card h5 i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item i {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+        
+        .info-item-content h6 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .info-item-content p {
+            color: var(--text-light);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        /* Map Container */
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* FAQ */
+        .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            border-radius: 10px !important;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .accordion-button {
+            background-color: var(--white);
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
+            border: none;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+        
+        .accordion-body {
+            padding: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+        
+        footer h5 {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .disclaimer {
+            background-color: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Sticky WhatsApp Button */
+        .whatsapp-sticky {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background-color: #25D366;
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-sticky:hover {
+            background-color: #20ba5a;
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-sticky .tooltip-text {
+            position: absolute;
+            right: 70px;
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 5px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-sticky:hover .tooltip-text {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Badge */
+        .badge-custom {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .whatsapp-sticky {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-sticky .tooltip-text {
+                display: none;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-heart-pulse-fill"></i> Annisa Husada Care
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#layanan">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dokter">Dokter</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#jadwal">Jadwal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#lokasi">Lokasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1>Klinik Utama Annisa Husada Kartasura</h1>
+                    <p>Layanan kesehatan keluarga terpercaya dengan dokter berpengalaman, fasilitas lengkap, dan melayani BPJS. Kesehatan Anda adalah prioritas kami.</p>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Klinik%20Annisa%20Husada,%20saya%20ingin%20bertanya%20tentang%20layanan%20klinik." class="btn-whatsapp" target="_blank">
+                        <i class="bi bi-whatsapp"></i> Konsultasi via WhatsApp
+                    </a>
+                </div>
+                <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                    <i class="bi bi-hospital" style="font-size: 15rem; opacity: 0.1;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="bg-light-custom">
+        <div class="container">
+            <h2 class="section-title">Layanan Kesehatan Kami</h2>
+            <p class="section-subtitle">Pelayanan kesehatan berkualitas untuk seluruh keluarga</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <h4>Rawat Jalan</h4>
+                        <p>Konsultasi kesehatan umum dengan dokter berpengalaman untuk pemeriksaan rutin dan keluhan kesehatan Anda.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <h4>IGD 24 Jam</h4>
+                        <p>Instalasi Gawat Darurat siap melayani kebutuhan medis mendesak Anda kapan saja, 24 jam non-stop.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-prescription2"></i>
+                        </div>
+                        <h4>Apotek</h4>
+                        <p>Tersedia obat-obatan lengkap dengan apoteker profesional untuk konsultasi penggunaan obat yang tepat.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <h4>Laboratorium</h4>
+                        <p>Pemeriksaan laboratorium lengkap dengan hasil akurat untuk menunjang diagnosis penyakit Anda.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-person-hearts"></i>
+                        </div>
+                        <h4>KIA & KB</h4>
+                        <p>Layanan Kesehatan Ibu dan Anak serta program Keluarga Berencana untuk kesehatan keluarga Indonesia.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4>BPJS Kesehatan</h4>
+                        <p>Melayani pasien BPJS Kesehatan dengan fasilitas dan pelayanan yang sama baiknya dengan pasien umum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dokter Section -->
+    <section id="dokter">
+        <div class="container">
+            <h2 class="section-title">Tim Dokter Kami</h2>
+            <p class="section-subtitle">Dokter berpengalaman dan profesional siap melayani Anda</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h5>dr. Siti Nurhaliza</h5>
+                        <p class="doctor-specialty">Dokter Umum</p>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">Senin - Sabtu<br>08.00 - 14.00 WIB</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h5>dr. Ahmad Hidayat, Sp.A</h5>
+                        <p class="doctor-specialty">Dokter Anak</p>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">Selasa & Kamis<br>16.00 - 20.00 WIB</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h5>dr. Rina Kusuma, Sp.OG</h5>
+                        <p class="doctor-specialty">Dokter Kandungan</p>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">Rabu & Jumat<br>17.00 - 20.00 WIB</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h5>dr. Budi Santoso, Sp.PD</h5>
+                        <p class="doctor-specialty">Dokter Penyakit Dalam</p>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">Senin & Rabu<br>18.00 - 21.00 WIB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal Section -->
+    <section id="jadwal" class="bg-light-custom">
+        <div class="container">
+            <h2 class="section-title">Jadwal Praktik Dokter</h2>
+            <p class="section-subtitle">Lihat jadwal lengkap dokter untuk merencanakan kunjungan Anda</p>
+            
+            <div class="schedule-table">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Dokter</th>
+                                <th>Spesialisasi</th>
+                                <th>Jam Praktik</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Senin</strong></td>
+                                <td>dr. Siti Nurhaliza</td>
+                                <td>Dokter Umum</td>
+                                <td>08.00 - 14.00</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>dr. Budi Santoso, Sp.PD</td>
+                                <td>Penyakit Dalam</td>
+                                <td>18.00 - 21.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Selasa</strong></td>
+                                <td>dr. Siti Nurhaliza</td>
+                                <td>Dokter Umum</td>
+                                <td>08.00 - 14.00</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>dr. Ahmad Hidayat, Sp.A</td>
+                                <td>Dokter Anak</td>
+                                <td>16.00 - 20.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rabu</strong></td>
+                                <td>dr. Siti Nurhaliza</td>
+                                <td>Dokter Umum</td>
+                                <td>08.00 - 14.00</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>dr. Rina Kusuma, Sp.OG</td>
+                                <td>Dokter Kandungan</td>
+                                <td>17.00 - 20.00</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>dr. Budi Santoso, Sp.PD</td>
+                                <td>Penyakit Dalam</td>
+                                <td>18.00 - 21.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kamis</strong></td>
+                                <td>dr. Siti Nurhaliza</td>
+                                <td>Dokter Umum</td>
+                                <td>08.00 - 14.00</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>dr. Ahmad Hidayat, Sp.A</td>
+                                <td>Dokter Anak</td>
+                                <td>16.00 - 20.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jumat</strong></td>
+                                <td>dr. Siti Nurhaliza</td>
+                                <td>Dokter Umum</td>
+                                <td>08.00 - 14.00</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>dr. Rina Kusuma, Sp.OG</td>
+                                <td>Dokter Kandungan</td>
+                                <td>17.00 - 20.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sabtu</strong></td>
+                                <td>dr. Siti Nurhaliza</td>
+                                <td>Dokter Umum</td>
+                                <td>08.00 - 14.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Minggu</strong></td>
+                                <td colspan="3" class="text-center">IGD 24 Jam Tetap Buka</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p style="color: var(--text-light);"><i class="bi bi-info-circle"></i> <em>Jadwal dapat berubah sewaktu-waktu. Hubungi admin untuk konfirmasi.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Kontak Section -->
+    <section id="lokasi">
+        <div class="container">
+            <h2 class="section-title">Lokasi & Informasi Kontak</h2>
+            <p class="section-subtitle">Temukan kami dengan mudah dan hubungi untuk informasi lebih lanjut</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="info-card">
+                        <h5><i class="bi bi-geo-alt-fill"></i> Jam Operasional</h5>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-clock"></i>
+                            <div class="info-item-content">
+                                <h6>Rawat Jalan</h6>
+                                <p>Senin - Sabtu: 08.00 - 20.00 WIB<br>Minggu: Tutup</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-heart-pulse"></i>
+                            <div class="info-item-content">
+                                <h6>IGD (Instalasi Gawat Darurat)</h6>
+                                <p>24 Jam Setiap Hari</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-calendar-check"></i>
+                            <div class="info-item-content">
+                                <h6>Jam Ramai</h6>
+                                <p>Senin - Jumat: 16.00 - 19.00 WIB<br>Sabtu: 08.00 - 12.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="info-card">
+                        <h5><i class="bi bi-telephone-fill"></i> Hubungi Kami</h5>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div class="info-item-content">
+                                <h6>Alamat</h6>
+                                <p>Jl. Ahmad Yani No. 123, Kartasura, Sukoharjo, Jawa Tengah 57169</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-telephone"></i>
+                            <div class="info-item-content">
+                                <h6>Telepon</h6>
+                                <p>(0271) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-whatsapp"></i>
+                            <div class="info-item-content">
+                                <h6>WhatsApp Admin</h6>
+                                <p>
+                                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Klinik%20Annisa%20Husada,%20saya%20ingin%20bertanya%20tentang%20layanan%20klinik." target="_blank">
+                                        +62 812-3456-7890
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="bi bi-envelope"></i>
+                            <div class="info-item-content">
+                                <h6>Email</h6>
+                                <p>info@annisahusada.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h5 class="mb-4 text-center" style="font-weight: 600;">Peta Lokasi Kami</h5>
+                    <div class="map-container">
+                        <!-- Ganti dengan koordinat real klinik -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.1801476584985!2d110.74586131477618!3d-7.557847994555073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16e0e0e0e0e1%3A0x0!2sKartasura!5e0!3m2!1sid!2sid!4v1234567890123!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="bg-light-custom">
+        <div class="container">
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <p class="section-subtitle">Temukan jawaban untuk pertanyaan umum seputar layanan kami</p>
+            
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Apakah klinik menerima pasien BPJS?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Ya, Klinik Utama Annisa Husada Kartasura melayani pasien BPJS Kesehatan. Pastikan Anda membawa kartu BPJS dan identitas diri saat berkunjung. Untuk layanan tertentu, mungkin diperlukan surat rujukan dari faskes tingkat 1.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Apakah perlu membuat janji untuk konsultasi?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Tidak wajib, Anda bisa langsung datang ke klinik. Namun untuk menghindari antrian panjang, kami sangat menyarankan untuk reservasi terlebih dahulu melalui WhatsApp admin kami. Khusus untuk dokter spesialis, reservasi sangat dianjurkan.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Kapan waktu paling ramai di klinik?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Waktu paling ramai biasanya Senin - Jumat pukul 16.00 - 19.00 WIB (setelah jam kerja) dan Sabtu pagi pukul 08.00 - 12.00 WIB. Jika ingin antrian lebih singkat, Anda bisa datang pada pagi hari atau siang hari di hari kerja.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            Apakah ada layanan konsultasi online?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Saat ini kami menyediakan konsultasi awal melalui WhatsApp untuk pertanyaan umum dan informasi layanan. Namun untuk pemeriksaan medis dan diagnosis, Anda perlu datang langsung ke klinik agar dokter dapat memeriksa dengan lebih akurat.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            Apa saja yang harus dibawa saat berobat?
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Untuk pasien umum: KTP/identitas diri. Untuk pasien BPJS: Kartu BPJS, KTP, dan surat rujukan (jika diperlukan). Jika Anda pernah berobat di tempat lain, bawa juga hasil pemeriksaan atau rekam medis sebelumnya untuk membantu diagnosis dokter.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                            Apakah tersedia layanan home visit?
+                        </button>
+                    </h2>
+                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Untuk saat ini, layanan home visit belum tersedia. Namun untuk kondisi darurat, Anda bisa menghubungi IGD kami yang beroperasi 24 jam. Tim medis kami siap memberikan pertolongan pertama dan saran medis melalui telepon.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="bi bi-heart-pulse-fill"></i> Annisa Husada Care</h5>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Klinik Utama Annisa Husada Kartasura memberikan pelayanan kesehatan berkualitas dengan dokter berpengalaman dan fasilitas modern untuk kesehatan keluarga Anda.
+                    </p>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Navigasi Cepat</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.8rem;"><a href="#layanan"><i class="bi bi-chevron-right"></i> Layanan Kesehatan</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#dokter"><i class="bi bi-chevron-right"></i> Tim Dokter</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#jadwal"><i class="bi bi-chevron-right"></i> Jadwal Praktik</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#lokasi"><i class="bi bi-chevron-right"></i> Lokasi & Kontak</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#faq"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Izin Operasional</h5>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <strong>Izin Praktik:</strong><br>
+                        No. 503/IPPK/DPMPTSP/2023
+                    </p>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <strong>Terdaftar di:</strong><br>
+                        Dinas Kesehatan Kabupaten Sukoharjo
+                    </p>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <strong>BPJS Kesehatan:</strong><br>
+                        Klinik Pratama Terakreditasi
+                    </p>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <i class="bi bi-info-circle-fill"></i> <strong>Disclaimer:</strong> Informasi pada website ini bersifat edukatif dan tidak menggantikan konsultasi langsung dengan dokter. Untuk diagnosis dan pengobatan yang tepat, silakan berkonsultasi dengan dokter kami.
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Klinik Utama Annisa Husada Kartasura. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Jl. Ahmad Yani No. 123, Kartasura, Sukoharjo | (0271) 123-4567</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Klinik%20Annisa%20Husada,%20saya%20ingin%20bertanya%20tentang%20layanan%20klinik." class="whatsapp-sticky" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+        <span class="tooltip-text">Tanya Admin Klinik</span>
+    </a>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Tutup navbar di mobile setelah klik
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+        
+        // Highlight active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
